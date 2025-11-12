@@ -16,4 +16,20 @@ window.onload = function() {
         tbody.appendChild(tr);
       });
     });
+
+    fetch('http://localhost:3000/locations')
+    .then(r => r.json())
+    .then(data => {
+      console.log(data);
+      var tbody = document.getElementById('result2');
+      tbody.innerHTML = '';
+      data.results.forEach(location => {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + location.mindate + '</td>' +
+          '<td>' + location.maxdate + '</td>' +
+          '<td>' + location.name + '</td>' 
+        tbody.appendChild(tr);
+      });
+    });
 };
