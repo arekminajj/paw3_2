@@ -24,4 +24,16 @@ app.get("/locations", async (req, res) => {
   res.json(data);
 });
 
+app.get("/data", async (req, res) => {
+  const startDate = await req.query.startDate;
+  const endDate = await req.query.endDate
+  const url = `https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND&locationid=ZIP:28801&startdate=${startDate}&enddate=${endDate}`;
+  const r = await fetch(url, {
+    headers: { token: "KyhSabAqcQKhBNWVXHhMtuWqtSKlKzAk" },
+  });
+  const data = await r.json();
+  console.log(data)
+  res.json(data);
+});
+
 app.listen(3000);
